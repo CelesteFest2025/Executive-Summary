@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celeste Terry - Superintendent of District 18</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #34495e;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        .main-content {
+            background: white;
+            margin: 2rem 0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(116, 185, 255, 0.3);
+        }
+
+        .highlight-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .performance-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 12px;
+            border-left: 4px solid #e74c3c;
+            transition: transform 0.3s ease;
+        }
+
+        .performance-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .performance-card.math {
+            border-left-color: #e74c3c;
+        }
+
+        .performance-card.ela {
+            border-left-color: #27ae60;
+        }
+
+        .performance-card.literacy {
+            border-left-color: #f39c12;
+        }
+
+        .performance-card h3 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: #2980b9;
+            font-size: 1.1rem;
+        }
+
+        .improvement {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .initiative-card {
+            background: linear-gradient(135deg, #a8e6cf, #7fcdcd);
+            padding: 1.5rem;
+            border-radius: 10px;
+            color: #2c3e50;
+        }
+
+        .initiative-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .initiative-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .goals-section {
+            background: #f8f9fa;
+        }
+
+        .goal-item {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #9b59b6;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .goal-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #9b59b6;
+            margin-bottom: 0.5rem;
+        }
+
+        .data-table {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .trend-up {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: white;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.4rem;
+            }
+            
+            .performance-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="hero">
+                <h1>Celeste Terry</h1>
+                <h2>Superintendent, District 18</h2>
+                <p>Leading transformative educational excellence through data-driven decision making and strategic innovation</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            
+            <!-- Executive Summary -->
+            <section class="section">
+                <div class="container">
+                    <h2>Executive Summary</h2>
+                    <div class="highlight-box">
+                        <h3>Transforming District 18 Through Strategic Leadership</h3>
+                        <p>Under Superintendent Terry's leadership, District 18 has achieved remarkable academic growth, implementing comprehensive Multi-Tier System of Supports (MTSS), establishing robust literacy priorities, and consistently outperforming city benchmarks across multiple grade levels.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Academic Performance Highlights -->
+            <section class="section">
+                <div class="container">
+                    <h2>Academic Performance Highlights</h2>
+                    
+                    <div class="performance-grid">
+                        <div class="performance-card math">
+                            <h3>Mathematics Excellence</h3>
+                            <div class="stat">
+                                <span>2025 Overall Proficiency</span>
+                                <span class="stat-value">59.0%</span>
+                            </div>
+                            <div class="stat">
+                                <span>Improvement Since 2022</span>
+                                <span class="stat-value improvement">+29.3%</span>
+                            </div>
+                            <div class="stat">
+                                <span>Students Tested</span>
+                                <span class="stat-value">3,741</span>
+                            </div>
+                            <div class="stat">
+                                <span>2025 Goal Target</span>
+                                <span class="stat-value">58.6%</span>
+                            </div>
+                        </div>
+
+                        <div class="performance-card ela">
+                            <h3>ELA Achievement</h3>
+                            <div class="stat">
+                                <span>2025 Proficiency (Grades 3-8)</span>
+                                <span class="stat-value">56.4%</span>
+                            </div>
+                            <div class="stat">
+                                <span>vs NYC Average</span>
+                                <span class="stat-value improvement">+0.1%</span>
+                            </div>
+                            <div class="stat">
+                                <span>Growth Since 2023-24</span>
+                                <span class="stat-value improvement">+9.1%</span>
+                            </div>
+                            <div class="stat">
+                                <span>MLL Students Proficient</span>
+                                <span class="stat-value">17.9%</span>
+                            </div>
+                        </div>
+
+                        <div class="performance-card literacy">
+                            <h3>K-2 Literacy Progress</h3>
+                            <div class="stat">
+                                <span>2024-25 Above Median</span>
+                                <span class="stat-value">44.0%</span>
+                            </div>
+                            <div class="stat">
+                                <span>vs NYC Performance</span>
+                                <span class="stat-value improvement">+2.6%</span>
+                            </div>
+                            <div class="stat">
+                                <span>Year-over-Year Growth</span>
+                                <span class="stat-value improvement">Steady increase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strategic Initiatives -->
+            <section class="section">
+                <div class="container">
+                    <h2>Strategic Initiatives</h2>
+                    
+                    <div class="initiatives-grid">
+                        <div class="initiative-card">
+                            <h4>Multi-Tier System of Supports (MTSS)</h4>
+                            <p><strong>Tier 1:</strong> High-quality core instruction using HQIM with curricular adaptations for all students</p>
+                            <p><strong>Tier 2:</strong> Targeted instruction 3-5x per week for students below 35th percentile</p>
+                            <p><strong>Tier 3:</strong> Intensive instruction 4-5x per week with scripted intervention programs</p>
+                        </div>
+
+                        <div class="initiative-card">
+                            <h4>2025-2026 Literacy Priority</h4>
+                            <p>Implementation of lesson internalization protocol to support leaders and teachers with daily lesson planning, focusing on explicit, small group instruction and scaffolds</p>
+                        </div>
+
+                        <div class="initiative-card">
+                            <h4>Instructional Leadership Development</h4>
+                            <p><strong>District Level:</strong> Building school leaders' instructional lens, content knowledge, and data-driven practices</p>
+                            <p><strong>School Level:</strong> Principals developing teachers' pedagogical practices to accelerate student outcomes</p>
+                        </div>
+
+                        <div class="initiative-card">
+                            <h4>Embedded Coaching Cycles</h4>
+                            <p>Relay/District job-embedded coaching cycles supporting teachers' lesson delivery, progress monitoring, and increased student learning outcomes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Data Trends -->
+            <section class="section">
+                <div class="container">
+                    <h2>Multi-Year Performance Trends</h2>
+                    
+                    <div class="highlight-box">
+                        <h3>Mathematics Performance Trajectory (2022-2025)</h3>
+                        <p>Dramatic improvement from 29.7% proficiency in 2022 to 59.0% in 2025 - exceeding district goals</p>
+                    </div>
+
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Total Students</th>
+                                    <th>% Proficient</th>
+                                    <th>Grade 3</th>
+                                    <th>Grade 4</th>
+                                    <th>Grade 5</th>
+                                    <th>Grade 6</th>
+                                    <th>Grade 7</th>
+                                    <th>Grade 8</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>2025</td>
+                                    <td>3,741</td>
+                                    <td class="trend-up">59.0%</td>
+                                    <td>75.0%</td>
+                                    <td>59.4%</td>
+                                    <td>63.0%</td>
+                                    <td>45.0%</td>
+                                    <td>55.5%</td>
+                                    <td>56.0%</td>
+                                </tr>
+                                <tr>
+                                    <td>2024</td>
+                                    <td>4,141</td>
+                                    <td class="trend-up">51.4%</td>
+                                    <td>56.8%</td>
+                                    <td>56.1%</td>
+                                    <td>49.8%</td>
+                                    <td>46.0%</td>
+                                    <td>52.0%</td>
+                                    <td>47.1%</td>
+                                </tr>
+                                <tr>
+                                    <td>2023</td>
+                                    <td>4,355</td>
+                                    <td class="trend-up">44.4%</td>
+                                    <td>55.4%</td>
+                                    <td>51.1%</td>
+                                    <td>49.9%</td>
+                                    <td>31.7%</td>
+                                    <td>42.9%</td>
+                                    <td>37.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>2022</td>
+                                    <td>4,488</td>
+                                    <td>29.7%</td>
+                                    <td>52.8%</td>
+                                    <td>37.9%</td>
+                                    <td>31.0%</td>
+                                    <td>20.9%</td>
+                                    <td>19.5%</td>
+                                    <td>19.6%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>Literacy Growth Achievements</h3>
+                        <p><strong>ELA (Grades 3-8):</strong> From 48.5% proficiency (2022-23) to 56.4% (2024-25)</p>
+                        <p><strong>K-2 Acadience:</strong> Consistent year-over-year improvement, outperforming NYC benchmarks</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals & Vision -->
+            <section class="section goals-section">
+                <div class="container">
+                    <h2>2024-2025 Strategic Goals</h2>
+                    
+                    <div class="goal-item">
+                        <div class="goal-number">Mathematics Goal</div>
+                        <p><strong>Target:</strong> 5% increase in math proficiency from 53.6% to 58.6% (Grades 3-8)</p>
+                        <p><strong>Status:</strong> <span class="improvement">EXCEEDED - Achieved 59.0%</span></p>
+                    </div>
+
+                    <div class="goal-item">
+                        <div class="goal-number">Literacy Goals</div>
+                        <p><strong>K-2 Benchmark:</strong> 5% increase in students at/or above benchmark</p>
+                        <p><strong>ELA Proficiency:</strong> 5% increase from 47.3% to 52.3% state proficiency (Grades 3-8)</p>
+                        <p><strong>Status:</strong> <span class="improvement">EXCEEDED - Achieved 56.4%</span></p>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h3>Vision for Continued Excellence</h3>
+                        <p>Building on our strong foundation of data-driven instruction, targeted interventions, and professional development, District 18 will continue to innovate and excel, ensuring every student receives the highest quality education designed to prepare them for success in college, career, and life.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Celeste Terry, Superintendent - District 18 | Commitment to Excellence in Education</p>
+        </div>
+    </footer>
+</body>
+</html>
